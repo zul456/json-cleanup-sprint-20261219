@@ -1,8 +1,7 @@
 // Entry writer for the make.fun bounty
-// "JSON Cleanup Sprint: One Program, Perfect Output".
-// Writes the submitted Node.js 22 program (988 characters) to
-// /output/entry.txt, where the sealed gate checks it is UTF-8
-// text of 1-1000 characters.
+// "JSON Cleanup Sprint: One Program, Perfect Output" (free entry).
+// Writes the submitted Node.js 22 program to /output/entry.txt,
+// where the sealed gate checks it is UTF-8 text of 1-1000 characters.
 import { mkdirSync, writeFileSync } from "node:fs";
 
 const entry = String.raw`// JSON Cleanup Sprint — Node.js 22, standard library only.
@@ -33,4 +32,4 @@ process.stdout.write(JSON.stringify(cleaned) + "\n");
 
 mkdirSync("/output", { recursive: true });
 writeFileSync("/output/entry.txt", entry, "utf8");
-console.log(`wrote /output/entry.txt (${[...entry].length} characters)`);
+console.log("entry.txt written:", [...entry].length, "characters");
